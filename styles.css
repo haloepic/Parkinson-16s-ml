@@ -1,0 +1,139 @@
+/* Custom Biomedical Informatics Theme & Enhancements */
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --navy-900: #0f172a;
+  --navy-800: #1e3a5f;
+  --teal-600: #0d9488;
+  --teal-500: #14b8a6;
+  --medblue-600: #0284c7;
+  --border-subtle: #e2e8f0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Subtle scientific grid background for Hero */
+.bg-bio-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(13, 148, 136, 0.12) 1px, transparent 0),
+    linear-gradient(to bottom, rgba(240, 253, 250, 0.7), rgba(248, 250, 252, 1));
+  background-size: 28px 28px, 100% 100%;
+}
+
+/* Bilingual helper visibility toggle */
+body.hide-zh .zh-note {
+  display: none;
+}
+
+/* Navigation active link styling */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0d9488, #0284c7);
+  transition: width 0.25s ease;
+  border-radius: 9999px;
+}
+
+.nav-link.active {
+  color: #0d9488;
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Range slider styling for Section 4 Predictor */
+input[type='range'].bio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].bio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid var(--slider-accent, #0d9488);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type='range'].bio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.3);
+}
+
+input[type='range'].bio-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid var(--slider-accent, #0d9488);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].bio-slider.slider-protective {
+  --slider-accent: #0d9488;
+}
+
+input[type='range'].bio-slider.slider-risk {
+  --slider-accent: #e11d48;
+}
+
+/* Subtle card elevation */
+.bio-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.bio-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* Print friendliness for academic grading */
+@media print {
+  header {
+    position: static !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
