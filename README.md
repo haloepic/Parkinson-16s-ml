@@ -7,7 +7,8 @@
 ## 🎯 我在這個專案做什麼？
 
 1. **真實 16S rRNA 資料分析與前處理（`PAR1.csv`）**
-   - 讀取並解析 `PAR1.csv`（共 **148 位受試者樣本**：74 筆 `H`、74 筆 `PAR`；包含 **10,232 個 `denovo*` OTU 特徵**與 **415,131 筆定序讀取數**）。
+   - **資料來源**：取自公開生醫微生物體基準資料集 [nach00gar/16SMicrobiomeMLFS (`data/PAR1`)](https://github.com/nach00gar/16SMicrobiomeMLFS/tree/main/data)。
+   - **資料規格**：Project ID **`PRJEB4927`**、**Samples (Cases, Controls) = `148 (74, 74)`**（74 筆 `PAR` 帕金森氏症病例、74 筆 `H` 健康對照組）、**Features = `10,232`** 個 `denovo*` OTU 特徵、**Imbalance Ratio (`IR`) = `1.00`**，總定序讀取數 **415,131 reads**。
    - 進行 **Total Sum Scaling (TSS)** 相對豐度標準化（%），並以出現率 $\ge 5\%$（至少出現於 8 筆樣本）過濾極端稀疏雜訊，保留 **1,472 個核心 OTU 特徵**。
 
 2. **Random Forest 機器學習建模與評估**
